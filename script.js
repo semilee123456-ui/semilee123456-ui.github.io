@@ -4172,7 +4172,7 @@ function ensureOddsDataLoaded(){
   _oddsDataLoadPromise = new Promise((resolve, reject) => {
     if (typeof JACKPOT_HISTORY !== 'undefined') { resolve(); return; }
     const script = document.createElement('script');
-    script.src = 'odds-data.js?v=20261201-1';
+    script.src = 'odds-data.js?v=20261202-1';
     script.onload = () => resolve();
     script.onerror = () => reject(new Error('odds-data.js failed to load'));
     document.head.appendChild(script);
@@ -5631,7 +5631,7 @@ function buildDrawScheduleMore(days){
 // (58%) 추정치로 대체됨(getJackpotCashUsd() 참고).
 const JACKPOT_DATA = {
   powerball:    { amountUsd: 76000000, cashUsd: 32500000 },
-  megamillions: { amountUsd: 700000000, cashUsd: 296800000 },
+  megamillions: { amountUsd: 734000000, cashUsd: 311200000 },
 };
 
 // 게임명("파워볼"/"메가밀리언즈")의 17개 언어 버전 — home.powerballName/home.megaName
@@ -5651,7 +5651,7 @@ const GAME_NAME_MORE = {
 // 추적 가능해서 날짜별 코멘트는 여기 쌓지 않음.
 const LATEST_DRAW = {
   powerball:    { date: '2026-11-30', numbers: [1, 4, 32, 51, 68], special: 23 },
-  megamillions: { date: '2026-11-27', numbers: [8, 16, 18, 33, 48], special: 19 },
+  megamillions: { date: '2026-12-01', numbers: [11, 26, 29, 31, 52], special: 10 },
 };
 
 
