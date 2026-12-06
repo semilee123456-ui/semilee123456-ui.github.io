@@ -915,32 +915,8 @@ PR #366~370)/2026-09-06(파워볼 9/5 회차 수동 갱신+잭팟 아카이브 �
 반영)/2026-11-07(파워볼 11/4·당첨→리셋+메가밀리언즈 11/3·11/6 회차 반영)/
 2026-11-08(파워볼 11/7 회차 반영)/2026-11-13(파워볼 11/9·11/11+메가밀리언즈
 11/10 회차 반영)/2026-11-15(메가밀리언즈 11/13 회차 반영+파워볼 다음 잭팟
-현금 추정액 갱신)/2026-11-17(파워볼 11/14+11/16 회차 반영)/2026-11-18(메가밀리언즈 11/17 회차 반영)/2026-11-19(파워볼 11/18 회차 반영)/2026-11-21(메가밀리언즈 11/20 회차 반영)
-쉰 항목을 그대로 옮겼음)*
-
-### 2026-11-22 — 파워볼 11/21 회차 반영(당첨→리셋)
-
-사용자가 usamega.com 스크린샷 3장 제공. `git fetch` 결과 자동 워크플로 커밋 없음.
-파워볼 11/18→11/21 신규 회차(`[5,29,33,36,45]+22`) 반영: `POWERBALL_DRAW_
-ARCHIVE`·`POWERBALL_JACKPOT_ARCHIVE`에 추가, 확정 잭팟은 스크린샷 Past Results
-기준 $114M로 직접 기입(자동 워크플로가 없었으므로 carry-over 오기재 자체가
-발생하지 않음). 요약 배너 기준 다음 파워볼 잭팟이 $20M(현금 $8.4M, 11/23
-추첨)로 초기화된 것으로 보아 11/21 회차에서 잭팟 당첨자가 나온 것으로 판단 —
-`JACKPOT_DATA.powerball`/`LATEST_DRAW.powerball` 갱신. 메가밀리언즈는 스크린샷
-기준 11/20 그대로(변경 없음) — 기존 데이터와 정확히 일치 확인, 조치 불필요.
-
-**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열 각각)
-`ISSUES: 0`, `console_error_audit`(224 조합)·`fact_consistency_audit`(228) 전부
-`ISSUES: 0`. `script.min.js` 재빌드(`odds-data.js?v=` 캐시버스팅 반영 포함해 두
-번 빌드)→`index.html` `script.min.js?v=20261121-2→20261122-1`→`odds-data.js?v=
-20261121-2→20261122-1`→`sw.js` `CACHE_NAME`(v152→v153) 순서로 갱신.
-
-**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된 "2026-11-17"을
-`HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
-
-**커밋**: `c04236d` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
-직접 푸시 완료. 세션 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된
-상태.
+현금 추정액 갱신)/2026-11-17(파워볼 11/14+11/16 회차 반영)/2026-11-18(메가밀리언즈 11/17 회차 반영)/2026-11-19(파워볼 11/18 회차 반영)/2026-11-21(메가밀리언즈 11/20 회차 반영)/2026-11-22(파워볼 11/21 회차 반영,
+당첨→리셋) 쉰한 항목을 그대로 옮겼음)*
 
 ### 2026-11-24 — 파워볼 11/23 회차 반영
 
@@ -1065,4 +1041,35 @@ $25.7M, 메가밀리언즈 11/27 `[8,16,18,33,48]+19`·다음 잭팟 $700M/현�
 
 **커밋**: `d575deb` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
 직접 푸시 완료(자동 워크플로 커밋 3건 fast-forward 병합 후). 세션 종료 시점
+기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된 상태.
+
+### 2026-12-06 — 파워볼 11/30+12/2 오기재 정정 + 메가밀리언즈 12/4 회차 반영
+
+사용자가 usamega.com 스크린샷 3장 제공(여러 회차가 밀려 있던 라운드). `git fetch`
+결과 자동 워크플로 커밋 5건 발견 — `--ff-only` 병합 후 확인하니 파워볼은
+`JACKPOT_DATA`/`LATEST_DRAW`가 12/2까지 스크린샷과 완전히 일치(다음 잭팟 $95M/
+현금 $40M, 12/5 추첨). 다만 늘 그렇듯(파워볼 확정 잭팟 소스 부재) `POWERBALL_
+JACKPOT_ARCHIVE`에 두 건이나 carry-over 오기재가 남아있어 직접 정정: 11/30
+항목 $60M(추정)→$62.9M(스크린샷 Past Results 확정액), 12/2 항목 $76M(추정)→
+$77M(확정액). 메가밀리언즈는 자동 워크플로가 한 회차 밀려 있었음 — `JACKPOT_
+DATA.megamillions`에 남아있던 "다음 잭팟 $734M"가 실제로는 스크린샷 Past
+Results에 이미 확정 결과로 나온 12/4 회차(`[10,17,23,33,49]+13`)의 확정
+잭팟이었음(진짜 다음 잭팟은 배너 기준 $781M/현금 $328M, 12/8 추첨). 12/4 회차를
+`MEGAMILLIONS_DRAW_ARCHIVE`·`MEGAMILLIONS_JACKPOT_ARCHIVE`에 직접 추가하고
+`JACKPOT_DATA.megamillions`/`LATEST_DRAW.megamillions`를 실제 다음 잭팟
+기준으로 갱신.
+
+**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열 각각)
+`ISSUES: 0`, `console_error_audit`(224 조합)·`fact_consistency_audit`(228) 전부
+`ISSUES: 0`. 이번 컨테이너에서도 `scripts/build-min.js`가 `MODULE_NOT_FOUND`로
+처음에 실패해 `npm install --no-audit --no-fund` 먼저 실행(terser/clean-css
+글로벌 미설치, 기존에 반복됐던 것과 동일 원인). `script.min.js` 재빌드(두 번)→
+`index.html` `script.min.js?v=20261205-1→20261206-1`→`odds-data.js?v=
+20261203-1→20261206-1`→`sw.js` `CACHE_NAME`(v157→v158) 순서로 갱신.
+
+**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된 "2026-11-22"를
+`HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
+
+**커밋**: `408aade` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
+직접 푸시 완료(자동 워크플로 커밋 5건 fast-forward 병합 후). 세션 종료 시점
 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된 상태.
