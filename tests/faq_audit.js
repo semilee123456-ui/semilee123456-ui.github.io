@@ -9,7 +9,12 @@ const LANGS = ['ko', 'en'];
     for (const lang of LANGS) {
       const page = await browser.newPage({ viewport: { width, height: 1200 } });
       const pageErrors = [];
-      page.on('pageerror', e => pageErrors.push(e.message));
+      // TagError: 구글 애드센스 자체 스크립트(GPT)가 광고 요청이 샌드박스 네트워크 제약으로
+      // 막혔을 때 내부적으로 던지는 에러 — 사이트 코드 버그 아님, console_error_audit.js가
+      // 이미 같은 이유로 필터링 중(2026-11-01 발견). 이 테스트에는 그 필터가 없어서 간헐적으로
+      // "Vl" 같은 의미 없는 메시지로 FAQ 아코디언 클릭 중 잡혔음(2026-12-17 재현·확인:
+      // e.name==='TagError', 재현 확률 낮고 간헐적 — 같은 원칙으로 거름).
+      page.on('pageerror', e => { if (e.name !== 'TagError') pageErrors.push(e.message); });
       // domcontentloaded로: 기본값(load)은 광고·폰트CDN·환율API 같은 외부 리소스가 전부
       // 끝나야 resolve되는데, 네트워크가 제한된 샌드박스에서 이 파일들이 늘 pending 상태로
       // 남아 goto()가 영원히 안 끝남(2026-08-05 발견 — 다른 audit 스크립트는 전부
