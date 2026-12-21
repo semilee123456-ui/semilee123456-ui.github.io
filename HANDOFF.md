@@ -920,31 +920,7 @@ PR #366~370)/2026-09-06(파워볼 9/5 회차 수동 갱신+잭팟 아카이브 �
 메가밀리언즈 11/24 회차 반영+전체 회귀 테스트 19개 재점검, 실버그 3건 발견·수정
 +51개국 세금 계산 로직 재검증)/2026-11-30(파워볼 11/28+메가밀리언즈 11/27
 회차 반영)/2026-12-06(파워볼 11/30+12/2 오기재 정정+메가밀리언즈 12/4 회차
-반영) 쉰다섯 항목을 그대로 옮겼음)*
-
-### 2026-12-07 — 파워볼 12/5 회차 반영
-
-사용자가 usamega.com 스크린샷 3장 제공. `git fetch` 결과 자동 워크플로 커밋 1건
-발견 — `--ff-only` 병합 후 확인하니 파워볼 12/2→12/5 신규 회차(`[3,8,36,38,44]+7`)
-까지 반영돼 있고 다음 잭팟 $110M(현금 $46.3M, 12/7 추첨)도 스크린샷과 일치.
-늘 그렇듯(파워볼 확정 잭팟 소스 부재) `POWERBALL_JACKPOT_ARCHIVE`의 12/5 항목에
-직전 다음-회차 예상액($95M)이 그대로 들어가 있어 스크린샷 Past Results 확정액
-$99.1M로 직접 정정. `POWERBALL_DRAW_ARCHIVE`에도 12/5 회차 직접 추가.
-메가밀리언즈는 스크린샷 기준 12/4 그대로(변경 없음) — 기존 데이터와 정확히
-일치 확인, 조치 불필요.
-
-**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열 각각)
-`ISSUES: 0`, `console_error_audit`(224 조합)·`fact_consistency_audit`(228) 전부
-`ISSUES: 0`. `script.min.js` 재빌드(`odds-data.js?v=` 캐시버스팅 반영 포함해 두
-번 빌드, 자동 워크플로가 올려둔 `?v=20261207-1`에서 이 세션 추가 정정분까지
-반영해 `-2`로 이어서)→`sw.js` `CACHE_NAME`(v158→v159) 순서로 갱신.
-
-**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된 "2026-11-24"를
-`HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
-
-**커밋**: `20f322f` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
-직접 푸시 완료(자동 워크플로 커밋 1건 fast-forward 병합 후). 세션 종료 시점
-기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된 상태.
+반영)/2026-12-07(파워볼 12/5 회차 반영) 쉰여섯 항목을 그대로 옮겼음)*
 
 ### 2026-12-11 — 파워볼 12/7 오기재 정정 + 12/9 회차 반영(당첨→리셋) + 메가밀리언즈 12/8 백필
 
@@ -1070,3 +1046,32 @@ CORS 차단 노이즈 + 이번에 TagError 1건 추가 확인 — 이 테스트 
 **커밋**: `04b0449` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
 직접 푸시 완료. 세션 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된
 상태.
+
+### 2026-12-21 — 파워볼 12/19 오기재 정정 + 양쪽 게임 DRAW_ARCHIVE 백필
+
+사용자가 usamega.com 스크린샷 3장 제공(파워볼 Past Results 12/19 회차
+`[6,50,54,58,66]+25`, $63.5M 확정액 포함 / 메가밀리언즈 Past Results 12/18
+회차 `[17,48,50,55,70]+13`, $70M 확정액 포함 / 세 번째는 파워볼 Past Results
+재확인용 중복 스크린샷). `git fetch` 결과 자동 워크플로 커밋 3건 발견 —
+`--ff-only` 병합 후 확인하니 `JACKPOT_DATA`/`LATEST_DRAW`가 양쪽 게임 모두
+스크린샷과 완전히 일치(파워볼 `{date:'2026-12-19', numbers:[6,50,54,58,66],
+special:25}`/`{amountUsd:72000000, cashUsd:30400000}`, 메가밀리언즈
+`{date:'2026-12-18', numbers:[17,48,50,55,70], special:13}`/
+`{amountUsd:80000000, cashUsd:33500000}`). 늘 그렇듯(파워볼 확정 잭팟 소스
+부재) `POWERBALL_JACKPOT_ARCHIVE`의 12/19 항목에 carry-over 오기재가 남아
+있어 직접 정정: $60M(추정)→$63.5M(스크린샷 확정액). `POWERBALL_DRAW_ARCHIVE`
+12/19 항목과 `MEGAMILLIONS_DRAW_ARCHIVE` 12/18 항목도 각각 백필.
+
+**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열
+각각) `ISSUES: 0`, `console_error_audit` `ISSUES: 0`, `fact_consistency_audit`
+(228) `ISSUES: 0`. `script.min.js` 재빌드(자동 워크플로가 올린
+`?v=20261221-1`에서 이 세션 추가 정정분까지 반영해 `-2`로 이어서, 두 번
+빌드)→`index.html`의 `script.min.js?v=` 동일하게 갱신→`sw.js`
+`CACHE_NAME`(v162→v163) 순서로 갱신.
+
+**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된
+"2026-12-07"을 `HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
+
+**커밋**: `85cec4d` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
+직접 푸시 완료(자동 워크플로 커밋 3건 fast-forward 병합 후). 세션 기준
+미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된 상태.
