@@ -921,36 +921,8 @@ PR #366~370)/2026-09-06(파워볼 9/5 회차 수동 갱신+잭팟 아카이브 �
 +51개국 세금 계산 로직 재검증)/2026-11-30(파워볼 11/28+메가밀리언즈 11/27
 회차 반영)/2026-12-06(파워볼 11/30+12/2 오기재 정정+메가밀리언즈 12/4 회차
 반영)/2026-12-07(파워볼 12/5 회차 반영)/2026-12-11(파워볼 12/7 오기재 정정+
-12/9 회차 반영(당첨→리셋)+메가밀리언즈 12/8 백필) 쉰일곱 항목을 그대로 옮겼음)*
-
-### 2026-12-13 — 파워볼 12/12 + 메가밀리언즈 12/11 회차 반영
-
-사용자가 usamega.com 스크린샷 3장 제공. `git fetch` 결과 자동 워크플로 커밋 없음.
-파워볼 12/9→12/12 신규 회차(`[19,33,51,54,55]+25`) 반영: `POWERBALL_DRAW_
-ARCHIVE`·`POWERBALL_JACKPOT_ARCHIVE`에 추가, 확정 잭팟은 스크린샷 Past Results
-기준 $20M로 직접 기입(자동 워크플로가 없었으므로 carry-over 오기재 자체가
-발생하지 않음). 다음 잭팟은 $29M(현금 $12.4M, 12/14 추첨)로 `JACKPOT_DATA.
-powerball`/`LATEST_DRAW.powerball` 갱신. 메가밀리언즈도 12/8→12/11 신규
-회차(`[10,19,33,40,41]+1`) 반영, 확정 잭팟 $50M로 `MEGAMILLIONS_DRAW_ARCHIVE`·
-`MEGAMILLIONS_JACKPOT_ARCHIVE`에 추가, 다음 잭팟 $60M(현금 $25.4M, 12/15
-추첨)로 `JACKPOT_DATA.megamillions`/`LATEST_DRAW.megamillions` 갱신.
-
-**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열 각각)
-`ISSUES: 0`, `fact_consistency_audit`(228) `ISSUES: 0`. `console_error_audit`
-(224 조합) 1차 실행에서 ru/privacy·ky/odds 2건(`frame-ancestors 'self'` CSP
-report-only 위반) — 기존에 여러 차례 발견한 것과 같은 유형(다른 언어/화면 조합)의
-광고/위젯 간헐 로드 플레이크, 재실행 시 `ISSUES: 0`으로 재현 안 돼 기존 판단
-유지(전용 필터 추가 안 함). `script.min.js` 재빌드(`odds-data.js?v=` 캐시버스팅
-반영 포함해 두 번 빌드)→`index.html` `script.min.js?v=20261211-1→20261213-1`
-→`odds-data.js?v=20261211-1→20261213-1`→`sw.js` `CACHE_NAME`(v160→v161) 순서로
-갱신.
-
-**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된 "2026-11-30"을
-`HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
-
-**커밋**: `08b34a9` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
-직접 푸시 완료. 세션 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된
-상태.
+12/9 회차 반영(당첨→리셋)+메가밀리언즈 12/8 백필)/2026-12-13(파워볼 12/12+
+메가밀리언즈 12/11 회차 반영) 쉰여덟 항목을 그대로 옮겼음)*
 
 ### 2026-12-17 — 파워볼 12/14+12/16 오기재 정정 + 12/16 회차 백필 (메가밀리언즈 12/15는 이미 정확)
 
@@ -1074,3 +1046,47 @@ ARCHIVE`에도 12/21 회차 직접 백필.
 **커밋**: `44376d0` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
 직접 푸시 완료. 세션 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히
 동기화된 상태.
+
+### 2026-12-23 — "사이트 전부 점검 + 세금도 확인" 요청 — 전체 19개 테스트 재점검 +
+51개국/52개 주 세금 로직 재검증
+
+사용자가 "사이트의 모든 거를 전부 다 점검해주고 안 들어간 것도 있나 전부 다
+확인해주고 세금도 확인해주고 내가 할 수 있는 모든 거를 다 확인해줘" 요청. `git
+fetch` 결과 자동 워크플로 커밋 없음, 트리 클린 상태에서 시작.
+
+전체 19개 회귀 테스트 재실행 — **새로 발견된 버그 0건**, 전부 기존에 이미
+원인 규명된 노이즈 카테고리로 재확인: `audit_odds_compare`의 240px
+`.prize-pct` 3.8px 오버플로우(ko/en 2건, nowrap 의도된 디자인), `console_
+error_audit`의 th/faq 1건(`frame-ancestors 'self'` CSP report-only 위반 —
+재실행 시 `ISSUES: 0`으로 재현 안 됨, 기존 광고/위젯 간헐 로드 플레이크 판단
+유지), `link_navigation_audit`의 8건(환율 API CORS 차단 노이즈 7건 + lang+#faq
+케이스에 TagError 1건 추가 — 이 테스트에 필터가 없는 건 2026-10-16/2026-10-30에
+이미 "재조사 불필요"로 결론난 사안). 나머지 16개 테스트(`a11y_audit`·
+`broken_link_audit`·`draw_archive_integrity_check`·`draw_schedule_gap_check`·
+`drift_consistency_test`·`fact_consistency_audit`·`faq_audit`·
+`full_overflow_sweep`·`home_audit`·`i18n_attr_lint`·`i18n_coverage_audit`·
+`lang_leak_audit`·`map_scroll_audit`·`mcp_sync_check`·`nav_slider_audit`·
+`wrap_audit`) 전부 `ISSUES: 0`.
+
+51개국+52개 주 세금 계산 로직도 재검증 요청에 따라 재점검 — 먼저 `git diff`로
+직전 전수 검증(2026-12-17, 커밋 `04b0449`) 이후 `script.js`의 `calcTakeHome()`/
+`COUNTRY_TAX_PROFILES`/`STATE_TAX_RATES` 관련 라인이 전혀 변경되지 않았음을
+확인(캐시버스팅 버전·`JACKPOT_DATA`/`LATEST_DRAW`만 변경). 그래도 명시적
+재확인 요청이라 Playwright로 구조적 불변식 재검사(51개국 전부 finite/범위
+체크·FTC 공제 로직·한국 누진세율 단조성·52개 주 세율 `STATE_TAX_RATES` 테이블
+대조·'other' "❓" 표시·인도네시아 FTC 미적용 표시·amount=0 엣지케이스) +
+UI 레벨 와이어링 체크(`homeCountrySelect` 드롭다운으로 51개국 전부 선택해
+`sharedCountry`/DOM 값 일치 확인) 전부 수행 — **이슈 0건**.
+
+"안 들어간 거" 관련해 "알려진 미해결 항목" 섹션도 재검토 — 현재 액션 필요한
+항목 없음 확인(CPI_BASE_YEAR는 아직 2026년 연평균 미확정이라 그대로 둬야 함,
+랜딩페이지 잭팟 예시 스팟체크는 2026-12-17에 이미 수행해 재점검 시기상조,
+TAX_MODEL/mcp-server 동기화 리스크는 국가 추가·수정 시에만 해당라 이번엔
+해당 없음).
+
+**검증**: 위 과정 자체가 전수 검증 라운드. 코드 변경 없음(모든 발견사항이
+기존에 이미 설명된 노이즈이거나 이슈 0건) — 커밋할 변경사항 없음.
+
+**결론**: 요청받은 전체 점검(19개 테스트+세금 계산+누락 항목 확인) 완료,
+새로 고칠 것 없음. 세션 종료 시점 기준 `origin/main`과 로컬 완전히 동기화된
+상태(코드 변경이 없어 별도 커밋 없음).

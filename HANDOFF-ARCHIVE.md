@@ -21328,3 +21328,32 @@ $50M/현금 $20.9M·12/11 추첨으로 리셋). 파워볼은 12/7까지만 반�
 **커밋**: `d482e86` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
 직접 푸시 완료(자동 워크플로 커밋 3건 fast-forward 병합 후). 세션 종료 시점
 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된 상태.
+
+### 2026-12-13 — 파워볼 12/12 + 메가밀리언즈 12/11 회차 반영
+
+사용자가 usamega.com 스크린샷 3장 제공. `git fetch` 결과 자동 워크플로 커밋 없음.
+파워볼 12/9→12/12 신규 회차(`[19,33,51,54,55]+25`) 반영: `POWERBALL_DRAW_
+ARCHIVE`·`POWERBALL_JACKPOT_ARCHIVE`에 추가, 확정 잭팟은 스크린샷 Past Results
+기준 $20M로 직접 기입(자동 워크플로가 없었으므로 carry-over 오기재 자체가
+발생하지 않음). 다음 잭팟은 $29M(현금 $12.4M, 12/14 추첨)로 `JACKPOT_DATA.
+powerball`/`LATEST_DRAW.powerball` 갱신. 메가밀리언즈도 12/8→12/11 신규
+회차(`[10,19,33,40,41]+1`) 반영, 확정 잭팟 $50M로 `MEGAMILLIONS_DRAW_ARCHIVE`·
+`MEGAMILLIONS_JACKPOT_ARCHIVE`에 추가, 다음 잭팟 $60M(현금 $25.4M, 12/15
+추첨)로 `JACKPOT_DATA.megamillions`/`LATEST_DRAW.megamillions` 갱신.
+
+**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열 각각)
+`ISSUES: 0`, `fact_consistency_audit`(228) `ISSUES: 0`. `console_error_audit`
+(224 조합) 1차 실행에서 ru/privacy·ky/odds 2건(`frame-ancestors 'self'` CSP
+report-only 위반) — 기존에 여러 차례 발견한 것과 같은 유형(다른 언어/화면 조합)의
+광고/위젯 간헐 로드 플레이크, 재실행 시 `ISSUES: 0`으로 재현 안 돼 기존 판단
+유지(전용 필터 추가 안 함). `script.min.js` 재빌드(`odds-data.js?v=` 캐시버스팅
+반영 포함해 두 번 빌드)→`index.html` `script.min.js?v=20261211-1→20261213-1`
+→`odds-data.js?v=20261211-1→20261213-1`→`sw.js` `CACHE_NAME`(v160→v161) 순서로
+갱신.
+
+**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된 "2026-11-30"을
+`HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
+
+**커밋**: `08b34a9` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
+직접 푸시 완료. 세션 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된
+상태.
