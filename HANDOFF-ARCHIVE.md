@@ -21422,3 +21422,32 @@ CORS 차단 노이즈 + 이번에 TagError 1건 추가 확인 — 이 테스트 
 직접 푸시 완료. 세션 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된
 상태.
 
+
+### 2026-12-21 — 파워볼 12/19 오기재 정정 + 양쪽 게임 DRAW_ARCHIVE 백필
+
+사용자가 usamega.com 스크린샷 3장 제공(파워볼 Past Results 12/19 회차
+`[6,50,54,58,66]+25`, $63.5M 확정액 포함 / 메가밀리언즈 Past Results 12/18
+회차 `[17,48,50,55,70]+13`, $70M 확정액 포함 / 세 번째는 파워볼 Past Results
+재확인용 중복 스크린샷). `git fetch` 결과 자동 워크플로 커밋 3건 발견 —
+`--ff-only` 병합 후 확인하니 `JACKPOT_DATA`/`LATEST_DRAW`가 양쪽 게임 모두
+스크린샷과 완전히 일치(파워볼 `{date:'2026-12-19', numbers:[6,50,54,58,66],
+special:25}`/`{amountUsd:72000000, cashUsd:30400000}`, 메가밀리언즈
+`{date:'2026-12-18', numbers:[17,48,50,55,70], special:13}`/
+`{amountUsd:80000000, cashUsd:33500000}`). 늘 그렇듯(파워볼 확정 잭팟 소스
+부재) `POWERBALL_JACKPOT_ARCHIVE`의 12/19 항목에 carry-over 오기재가 남아
+있어 직접 정정: $60M(추정)→$63.5M(스크린샷 확정액). `POWERBALL_DRAW_ARCHIVE`
+12/19 항목과 `MEGAMILLIONS_DRAW_ARCHIVE` 12/18 항목도 각각 백필.
+
+**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열
+각각) `ISSUES: 0`, `console_error_audit` `ISSUES: 0`, `fact_consistency_audit`
+(228) `ISSUES: 0`. `script.min.js` 재빌드(자동 워크플로가 올린
+`?v=20261221-1`에서 이 세션 추가 정정분까지 반영해 `-2`로 이어서, 두 번
+빌드)→`index.html`의 `script.min.js?v=` 동일하게 갱신→`sw.js`
+`CACHE_NAME`(v162→v163) 순서로 갱신.
+
+**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된
+"2026-12-07"을 `HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
+
+**커밋**: `85cec4d` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
+직접 푸시 완료(자동 워크플로 커밋 3건 fast-forward 병합 후). 세션 기준
+미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된 상태.
