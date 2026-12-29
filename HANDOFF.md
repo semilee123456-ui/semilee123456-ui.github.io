@@ -925,37 +925,8 @@ PR #366~370)/2026-09-06(파워볼 9/5 회차 수동 갱신+잭팟 아카이브 �
 메가밀리언즈 12/11 회차 반영)/2026-12-17(파워볼 12/14+12/16 오기재 정정+
 12/16 회차 백필+전체 19개 테스트 재점검(faq_audit TagError 필터 수정)+
 랜딩페이지 잭팟 예시 스팟체크)/2026-12-21(파워볼 12/19 오기재 정정+양쪽
-게임 DRAW_ARCHIVE 백필) 예순 항목을 그대로 옮겼음)*
-
-### 2026-12-22 — 파워볼 12/21 오기재 정정 + DRAW_ARCHIVE 백필
-
-사용자가 usamega.com 스크린샷 3장 제공(파워볼 Past Results 신규 12/21 회차
-`[3,6,10,28,52]+8`, $76.6M 확정액 포함 / 메가밀리언즈 Past Results, 12/18
-회차까지 — 직전 세션에서 이미 반영한 데이터와 완전히 일치해 조치 불필요 /
-세 번째는 파워볼 재확인용 중복 스크린샷). `git fetch` 결과 신규 자동 워크플로
-커밋 없음. `scripts/update-jackpot-data.js` 직접 실행(요약 배너 없이는 다음
-잭팟 정확한 수치를 스크린샷만으로 알 수 없어 공식 소스 실시간 조회로 확인) —
-12/21 신규 회차 감지, 다음 잭팟 $89.0M(현금 $37.6M, 12/23 추첨)로 갱신
-(스크린샷 상단 배너 광고에 찍힌 "$89M Powerball" 금액과도 일치, 교차 확인됨).
-늘 그렇듯(파워볼 확정 잭팟 소스 부재) 스크립트가 `POWERBALL_JACKPOT_ARCHIVE`
-12/21 항목에 직전 다음-회차 예상액($72M)을 그대로 넣어 carry-over 오기재
-발생 — 스크린샷 Past Results 확정액 $76.6M로 직접 정정. `POWERBALL_DRAW_
-ARCHIVE`에도 12/21 회차 직접 백필.
-
-**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열
-각각) `ISSUES: 0`, `console_error_audit`(224 조합) `ISSUES: 0`,
-`fact_consistency_audit`(228) `ISSUES: 0`. `script.min.js` 재빌드(데이터
-정정 반영해 두 번 빌드, 자동 워크플로가 먼저 올린 `?v=20261222-1`에서 이
-세션 추가 정정분까지 반영해 `-2`로 이어서)→`index.html`의
-`script.min.js?v=` 동일하게 갱신→`sw.js` `CACHE_NAME`(v163→v164) 순서로
-갱신.
-
-**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된
-"2026-12-11"을 `HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
-
-**커밋**: `44376d0` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
-직접 푸시 완료. 세션 기준 미커밋 변경 없음, `origin/main`과 로컬 완전히
-동기화된 상태.
+게임 DRAW_ARCHIVE 백필)/2026-12-22(파워볼 12/21 오기재 정정+DRAW_ARCHIVE
+백필) 예순한 항목을 그대로 옮겼음)*
 
 ### 2026-12-23 — "사이트 전부 점검 + 세금도 확인" 요청 — 전체 19개 테스트 재점검 +
 51개국/52개 주 세금 로직 재검증
@@ -1059,3 +1030,53 @@ $116.4M(스크린샷 확정액). `POWERBALL_DRAW_ARCHIVE` 12/26 항목과
 **커밋**: `0bfff05` — `main`과 `claude/site-layout-design-refresh-3himm8` 둘 다에
 직접 푸시 완료(자동 워크플로 커밋 3건 fast-forward 병합 후). 세션 기준
 미커밋 변경 없음, `origin/main`과 로컬 완전히 동기화된 상태.
+
+### 2026-12-29 — 파워볼 12/28 오기재 정정 + DRAW_ARCHIVE 백필 + "사이트 전체 점검" 요청 — 전체 19개 테스트 재점검
+
+사용자가 usamega.com 스크린샷 3장 제공(파워볼 Past Results 신규 12/28 회차
+`[12,39,40,43,53]+18`, $129.8M 확정액 포함 / 메가밀리언즈 Past Results,
+12/25 회차까지 — 직전 세션 데이터와 완전히 일치해 조치 불필요 / 세 번째는
+파워볼 다음 잭팟 요약 배너 "$146M, Draw Date: Wed, Dec 30, 2026"). `git
+fetch` 결과 신규 자동 워크플로 커밋 없음. `scripts/update-jackpot-data.js`
+직접 실행 — 12/28 신규 회차 감지, 다음 잭팟 $146.0M(현금 $61.3M, 12/30
+추첨)로 갱신(스크린샷 배너 수치와 정확히 일치, 교차 확인됨). 늘 그렇듯
+(파워볼 확정 잭팟 소스 부재) 스크립트가 `POWERBALL_JACKPOT_ARCHIVE` 12/28
+항목에 직전 다음-회차 예상액($128M)을 그대로 넣어 carry-over 오기재 발생 —
+스크린샷 Past Results 확정액 $129.8M로 직접 정정. `POWERBALL_DRAW_ARCHIVE`
+에도 12/28 회차 직접 백필.
+
+**검증**: `draw_archive_integrity_check`·`draw_schedule_gap_check`(4개 배열
+각각) `ISSUES: 0`, `fact_consistency_audit`(228) `ISSUES: 0`.
+`console_error_audit`(224 조합) 1차 실행에서 ko/privacy·zh/disclaimer 2건,
+재실행에서 tl/faq 1건(`frame-ancestors 'self'` CSP report-only 위반) —
+매번 다른 언어/화면 조합에서 재현돼 기존에 여러 차례 확인한 광고/위젯 간헐
+로드 플레이크로 재확인(전용 필터 추가 안 함). `script.min.js` 재빌드
+(`update-jackpot-data.js`가 먼저 올린 `?v=20261229-1`에서 이 세션 추가
+정정분까지 반영해 `-2`로 이어서, 두 번 빌드)→`index.html`의
+`script.min.js?v=` 동일하게 갱신→`sw.js` `CACHE_NAME`(v166→v167) 순서로
+갱신. 데이터 커밋 `5a5395b`.
+
+이어서 "사이트 전체 점검해줘 빠짐없이" 요청에 따라 전체 19개 회귀 테스트
+재실행 — **새로 발견된 버그 0건**, 전부 기존에 이미 원인 규명된 노이즈
+카테고리로 재확인: `audit_odds_compare`의 240px `.prize-pct` 3.8px
+오버플로우 2건(nowrap 의도된 디자인), `link_navigation_audit`의 8건(환율
+API CORS 차단 노이즈 7건 + lang+#faq 케이스 TagError 1건 — 이 테스트에
+필터가 없는 건 2026-10-16/2026-10-30에 이미 "재조사 불필요"로 결론난 사안).
+나머지 16개 테스트 전부 `ISSUES: 0`. 51개국+52개 주 세금 계산 로직도
+재검증 요청에 포함돼 재점검 — `git diff`로 직전 전수 검증(2026-12-17, 커밋
+`04b0449`) 이후 `calcTakeHome()`/`COUNTRY_TAX_PROFILES`/`STATE_TAX_RATES`
+관련 라인이 전혀 변경되지 않았음을 먼저 확인했지만, 명시적 재확인 요청이라
+기존 Playwright 구조적 불변식 스크립트(51개국 finite/범위·FTC·한국 누진세율
+단조성·52개 주 세율 대조·'other'/인도네시아 특수표기·엣지케이스)와 UI
+와이어링 스크립트(드롭다운 51개국 선택→`sharedCountry`/DOM 일치)를 그대로
+재실행 — **이슈 0건**.
+
+**검증**: 코드 변경 없음(테스트 자체가 결과물이며 전부 이슈 0건이거나 기존
+노이즈) — 이 라운드는 데이터 커밋만 발생.
+
+**HANDOFF 절차 준수**: 라이브 항목 4개 한도 유지를 위해 가장 오래된
+"2026-12-22"를 `HANDOFF-ARCHIVE.md`로 이관(본 항목 작성 전 처리).
+
+**커밋**: `5a5395b`(데이터) — `main`과 `claude/site-layout-design-refresh-3himm8`
+둘 다에 직접 푸시 완료. 세션 기준 미커밋 변경 없음(HANDOFF 커밋 제외),
+`origin/main`과 로컬 완전히 동기화된 상태.
